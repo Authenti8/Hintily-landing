@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Hintily is a desktop AI interview assistant with live transcription, contextual answer suggestions, and session-specific resumes.">
+  <title>Hintily – AI interview assistant</title>
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#top" aria-label="Hintily home"><img src="/assets/logo.png" alt="Hintily"></a>
+      <button class="mobile-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav id="primary-nav" class="nav" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="/privacy.html">Privacy</a><a href="#stories">Interview scenarios</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button-small nav-cta" href="#downloads">Get Hintily <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-content">
+        <div class="hero-feature-tiles" aria-hidden="true">
+          <div class="feature-tile tile-audio"><span class="tile-symbol sound-symbol"><i></i><i></i><i></i><i></i><i></i></span><span>Live audio</span></div>
+          <div class="feature-tile tile-resume"><span class="tile-symbol file-symbol"><i></i><i></i><i></i></span><span>Resume context</span></div>
+          <div class="feature-tile tile-screen"><span class="tile-symbol screen-symbol"><i></i></span><span>Screen questions</span></div>
+          <div class="feature-tile tile-answer"><span class="tile-symbol answer-symbol">✦</span><span>AI suggestions</span></div>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-capabilities" aria-label="Hintily capabilities"><span><i class="capability-dot"></i>Live transcription</span><span><i class="capability-dot"></i>Resume-aware answers</span><span><i class="capability-dot"></i>Windows &amp; macOS</span></div>
+          <h1>Your AI interview assistant.<br><span>In real time.</span></h1>
+          <p class="hero-description">From the first question to the final follow-up, Hintily gives you relevant, personalized guidance based on your resume and the conversation.</p>
+          <div class="hero-actions"><a class="button" href="#downloads">Get Hintily <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#demo"><span class="play-glyph" aria-hidden="true">▷</span> Watch demo</a></div>
+          <div class="meeting-platforms" aria-label="Compatible meeting platforms">
+            <span class="meeting-label">Works with</span>
+            <span class="meeting-name"><img src="/assets/google-meet.svg" alt="" width="22" height="22">Google Meet</span>
+            <span class="meeting-name"><img class="zoom-wordmark" src="/assets/zoom.svg" alt="Zoom" width="57" height="22"></span>
+            <span class="meeting-name"><img src="/assets/microsoft-teams.svg" alt="" width="22" height="22">Microsoft Teams</span>
+          </div>
+        </div>
+        <figure class="demo" id="demo">
+          <div class="demo-top"><div class="demo-title"><span class="demo-dot"></span> Hintily in action</div><span class="demo-tag">Product demo · HD</span></div>
+          <div class="video-container">
+            <video id="product-video" autoplay muted loop playsinline preload="metadata" poster="/assets/demo-poster.png" aria-label="Animated demonstration of Hintily detecting an interview question and suggesting an answer">
+              <source src="/assets/demo.mp4" type="video/mp4">
+              <source src="/assets/demo.webm" type="video/webm">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <figcaption class="demo-caption"><span><strong>From question to answer.</strong> Live transcription and AI guidance in one workspace.</span><div class="video-controls"><button class="video-toggle" id="video-toggle" type="button" aria-label="Pause product demo" aria-pressed="false"><span id="video-toggle-icon" aria-hidden="true">Ⅱ</span> <span id="video-toggle-text">Pause</span></button><button class="video-toggle" id="video-fullscreen" type="button" aria-label="Watch demo in full screen" title="Full screen">⤢</button></div></figcaption>
+        </figure>
+        <div class="workflow" id="features" aria-label="How Hintily works">
+          <article><span class="workflow-icon" aria-hidden="true">01</span><div><h3>Prepare your session</h3><p>Attach a resume and the role you're interviewing for.</p></div></article>
+          <article><span class="workflow-icon" aria-hidden="true">02</span><div><h3>Get contextual guidance</h3><p>Follow the transcript and see AI suggestions as questions arrive.</p></div></article>
+          <article><span class="workflow-icon" aria-hidden="true">03</span><div><h3>Review the conversation</h3><p>Save session transcripts and revisit your interview history.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section download-section" id="downloads">
+      <div class="container"><div class="section-intro"><h2>Download Hintily.</h2><p>Choose the desktop app for your computer.</p></div>
+        <div class="download-grid">
+          <article class="download-card"><div class="platform-icon windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Windows</h3><p>64-bit Windows desktop</p><a class="button button-secondary download-link" data-download="windows" href="https://github.com/Authenti8/Hintily/releases">View releases <span aria-hidden="true">↗</span></a><small data-download-status="windows">Installer pending release</small></article>
+          <article class="download-card"><div class="platform-icon apple-icon" aria-hidden="true"><span>⌘</span></div><h3>Mac · Apple Silicon</h3><p>Mac computers with Apple M-series chips</p><a class="button button-secondary download-link" data-download="silicon" href="https://github.com/Authenti8/Hintily/releases">View releases <span aria-hidden="true">↗</span></a><small data-download-status="silicon">Installer pending release</small></article>
+          <article class="download-card"><div class="platform-icon chip-icon" aria-hidden="true"><span>CPU</span></div><h3>Mac · Intel</h3><p>Mac computers with Intel processors</p><a class="button button-secondary download-link" data-download="intel" href="https://github.com/Authenti8/Hintily/releases">View releases <span aria-hidden="true">↗</span></a><small data-download-status="intel">Installer pending release</small></article>
+        </div>
+      </div>
+    </section>
+    <section class="section stories-section" id="stories">
+      <div class="container">
+        <div class="section-intro"><h2>Prepare for the questions that matter.</h2><p>Explore common interview questions across technical, behavioral and role-specific conversations.</p></div>
+        <div class="story-grid" id="story-grid"></div>
+        <button class="button button-secondary more-stories" id="more-stories" aria-expanded="false" aria-controls="story-grid">View all 12 interview scenarios <span aria-hidden="true">＋</span></button>
+      </div>
+    </section>
+    <section class="section pricing-section" id="pricing">
+      <div class="container"><div class="section-intro"><p class="eyebrow">Simple pricing</p><h2>Choose the time you need.</h2><p>One credit covers 30 minutes of interview time. Credits are deducted when your session starts.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><div class="plan-header"><h3>1 credit</h3><p>For your next interview</p></div><div class="price"><strong>₹499</strong><span>one-time</span></div><ul><li>30 minutes of interview time</li><li>Valid until used</li><li>Live transcription and AI answers</li><li>Session-specific resume</li></ul><a href="#downloads" class="button button-secondary plan-link" data-plan="single">Get 1 credit <span aria-hidden="true">→</span></a></article>
+          <article class="price-card popular"><div class="plan-header"><h3>10 credits</h3><span class="saving">Save ₹541</span><p>For multiple interviews</p></div><div class="price"><strong>₹4,449</strong><span>one-time</span></div><ul><li>300 minutes of interview time</li><li>Valid until used</li><li>Live transcription and AI answers</li><li>Session-specific resumes</li></ul><a href="#downloads" class="button plan-link" data-plan="ten">Get 10 credits <span aria-hidden="true">→</span></a></article>
+          <article class="price-card"><div class="plan-header"><h3>Unlimited</h3><p>For a busy interview month</p></div><div class="price"><strong>₹9,999</strong><span>/ 1 month</span></div><ul><li>Unlimited session credits</li><li>Valid for one month</li><li>Live transcription and AI answers</li><li>Purchased credits preserved while active</li></ul><a href="#downloads" class="button button-secondary plan-link" data-plan="unlimited-monthly">Choose Unlimited <span aria-hidden="true">→</span></a></article>
+        </div>
+        <p class="pricing-note">All prices in INR. Purchases are final under our <a href="/refund.html">Cancellation and Refund Policy</a>.</p>
+      </div>
+    </section>
+    <section class="section about-section" id="about"><div class="container about-layout"><div><p class="eyebrow">About us</p><h2>Built for the conversation.</h2><p>Interviews can be stressful. Hintily brings preparation, real-time context, and a reviewable session history into one focused desktop workspace, so candidates can organize their thoughts and explain their actual experience more clearly.</p><a class="text-link" href="/about.html">More about Hintily <span aria-hidden="true">→</span></a></div><div class="about-visual"><img src="/assets/logo.png" alt="" width="120" height="120"><p>Prepare.<br>Listen.<br><strong>Respond with confidence.</strong></p></div></div></section>
+    <section class="section faq-section" id="faq"><div class="container faq-layout"><div><p class="eyebrow">FAQ</p><h2>Good questions.<br>Clear answers.</h2><p>Everything to know before your first Hintily session.</p></div><div class="faq-list">
+      <details><summary>Which meeting platforms work with Hintily?</summary><p>Hintily works alongside Google Meet, Zoom and Microsoft Teams by listening to meeting audio on your computer.</p></details>
+      <details><summary>How does Hintily detect questions?</summary><p>Start a session, choose your audio sources, and Hintily transcribes the conversation. It can identify questions from the meeting audio and suggest answers using the interview context.</p></details>
+      <details><summary>Can I use a separate resume for each interview?</summary><p>Yes. Attach a PDF resume when you prepare each session, along with the company, role and optional job description.</p></details>
+      <details><summary>When are credits deducted?</summary><p>Credits are deducted only when a session successfully starts. One credit covers 30 minutes, and purchased credits remain valid until used.</p></details>
+      <details><summary>What is the Unlimited plan?</summary><p>The ₹9,999 pass gives you unlimited session credits for one month. Any previously purchased credits are preserved while the pass is active.</p></details>
+      <details><summary>Where can I download Hintily?</summary><p>Windows, Mac Intel and Mac Apple Silicon installers will be available following platform testing. Check the <a href="#downloads">downloads section</a> for availability.</p></details>
+      <details><summary>How is my interview context used?</summary><p>Hintily uses the resume, job details and conversation to provide relevant suggestions. You can choose whether to save transcripts to your account. Read the <a href="/privacy.html">Privacy Policy</a> for more information.</p></details>
+    </div></div></section>
+    <section class="bottom-cta"><div class="container bottom-content"><div><h2>Ready for your next interview?</h2><p>Prepare your context and take Hintily with you.</p></div><a href="#downloads" class="button button-light">Get Hintily <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand" href="#top" aria-label="Hintily home"><img src="/assets/banner.png" alt="Hintily"></a><p>Real-time AI interview guidance.</p></div><div><h3>Product</h3><a href="#demo">How it works</a><a href="#downloads">Downloads</a><a href="#pricing">Pricing</a></div><div><h3>Company</h3><a href="/about.html">About us</a><a href="/contact.html">Contact</a></div><div><h3>Legal</h3><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms and Conditions</a><a href="/refund.html">Cancellation and Refund Policy</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hintily.</span><span>Use AI assistance in accordance with the rules of your interview.</span></div></footer>
+</body>
+</html>

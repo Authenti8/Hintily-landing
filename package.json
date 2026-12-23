@@ -1,0 +1,15 @@
+{
+  "name": "hintily-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5178 --strictPort",
+    "demo": "node scripts/generate-demo.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4178 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "^8.3.0"
+  }
+}

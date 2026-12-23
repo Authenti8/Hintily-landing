@@ -15,7 +15,7 @@ The 2560 × 1440 animated walkthrough is supplied in MP4 and WebM. Its editable 
 
 ## Configuration
 
-Copy `.env.example` to `.env` and add public installer URLs when the Windows, Mac Intel and Mac Apple Silicon downloads are released. `VITE_CHECKOUT_URL` can point to the public Hintily billing page. With no URLs set, the download cards link to the releases page and pricing buttons link to downloads.
+Copy `.env.example` to `.env` and add public installer URLs when the Windows and universal Mac downloads are released. The universal Mac installer should include both Apple Silicon and Intel support. `VITE_CHECKOUT_URL` can point to the public Hintily billing page. With no URLs set, the download cards link to the releases page and pricing buttons link to downloads.
 
 The site contains pricing, About, Privacy Policy, Terms and Conditions, Cancellation and Refund Policy and a Contact page. Support contact details have intentionally been left unpublished at the owner's request. Confirm public support and business details before live payment approval. The Unlimited plan is a one-time one-month pass; both credit packs remain valid until used.
 

@@ -94,8 +94,7 @@ if (video && videoToggle) {
 
 const downloads = {
   windows: import.meta.env.VITE_WINDOWS_DOWNLOAD_URL,
-  intel: import.meta.env.VITE_MAC_INTEL_DOWNLOAD_URL,
-  silicon: import.meta.env.VITE_MAC_SILICON_DOWNLOAD_URL
+  mac: import.meta.env.VITE_MAC_UNIVERSAL_DOWNLOAD_URL
 }
 function validPublicUrl(value) {
   if (!value) return null

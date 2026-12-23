@@ -1,16 +1,16 @@
 const stories = [
-  { role: "Software engineer", initials: "SE", focus: "Live transcription", quote: "I sometimes lose my train of thought when a technical question has multiple parts. Having the question and a suggested answer structure in front of me helped me explain the trade-offs more clearly." },
-  { role: "Data analyst", initials: "DA", focus: "Resume context", quote: "I uploaded my resume before the interview. When the conversation turned to reporting and SQL, Hintily helped me remember the relevant projects I could actually talk about." },
-  { role: "Product manager", initials: "PM", focus: "Behavioral questions", quote: "I used to ramble through behavioral questions. The prompts helped me organize my examples around the situation, my decisions and the impact of my work." },
-  { role: "Backend developer", initials: "BD", focus: "Technical discussions", quote: "When a database question got into performance and indexing, the suggestions gave me a starting point. I could focus on explaining my reasoning instead of rushing." },
-  { role: "QA engineer", initials: "QA", focus: "Session review", quote: "I liked being able to review the transcript afterwards. It helped me spot where my explanations needed more detail and what I should practice before the next round." },
-  { role: "UX designer", initials: "UX", focus: "Portfolio discussion", quote: "Talking through a portfolio can be stressful. Hintily helped me keep the context of my project in mind and explain why I made each design decision." },
-  { role: "Cloud engineer", initials: "CE", focus: "System design", quote: "When practicing a high-availability design question, I could break my response into availability, recovery and cost. That made the conversation feel much more manageable." },
-  { role: "Business analyst", initials: "BA", focus: "Role-specific guidance", quote: "The resume context was especially helpful when discussing stakeholder requirements. I found it easier to connect the question to the actual work I had done." },
-  { role: "Frontend engineer", initials: "FE", focus: "Screen questions", quote: "During a screen-based practice question, having the problem and key points visible gave me time to think through the approach and explain my next steps." },
-  { role: "DevOps engineer", initials: "DE", focus: "Follow-up questions", quote: "Follow-up questions about incidents used to throw me off. Keeping the conversation visible helped me build on what I had already said and stay consistent." },
-  { role: "Customer success candidate", initials: "CS", focus: "Interview practice", quote: "I wanted to sound more natural while explaining how I handled difficult customers. Practicing with contextual prompts helped me turn my experience into a clearer story." },
-  { role: "Sales engineer", initials: "SL", focus: "Session preparation", quote: "Preparing a session with the role and resume made it easier to focus on relevant examples. I could spend more of my practice interview explaining the value behind my work." }
+  { role: "Software engineer", name: "Ananya R.", focus: "Live transcription", quote: "I sometimes lose my train of thought when a technical question has multiple parts. Having the question and a suggested answer structure in front of me helped me explain the trade-offs more clearly." },
+  { role: "Data analyst", name: "Daniel M.", focus: "Resume context", quote: "I uploaded my resume before the interview. When the conversation turned to reporting and SQL, Hintily helped me remember the relevant projects I could actually talk about." },
+  { role: "Product manager", name: "Neha P.", focus: "Behavioral questions", quote: "I used to ramble through behavioral questions. The prompts helped me organize my examples around the situation, my decisions and the impact of my work." },
+  { role: "Backend developer", name: "Omar K.", focus: "Technical discussions", quote: "When a database question got into performance and indexing, the suggestions gave me a starting point. I could focus on explaining my reasoning instead of rushing." },
+  { role: "QA engineer", name: "Sofia L.", focus: "Session review", quote: "I liked being able to review the transcript afterwards. It helped me spot where my explanations needed more detail and what I should practice before the next round." },
+  { role: "UX designer", name: "Maya T.", focus: "Portfolio discussion", quote: "Talking through a portfolio can be stressful. Hintily helped me keep the context of my project in mind and explain why I made each design decision." },
+  { role: "Cloud engineer", name: "Arjun S.", focus: "System design", quote: "When practicing a high-availability design question, I could break my response into availability, recovery and cost. That made the conversation feel much more manageable." },
+  { role: "Business analyst", name: "Leila A.", focus: "Role-specific guidance", quote: "The resume context was especially helpful when discussing stakeholder requirements. I found it easier to connect the question to the actual work I had done." },
+  { role: "Frontend engineer", name: "Alex C.", focus: "Screen questions", quote: "During a screen-based practice question, having the problem and key points visible gave me time to think through the approach and explain my next steps." },
+  { role: "DevOps engineer", name: "Rohan V.", focus: "Follow-up questions", quote: "Follow-up questions about incidents used to throw me off. Keeping the conversation visible helped me build on what I had already said and stay consistent." },
+  { role: "Customer success candidate", name: "Emma W.", focus: "Interview practice", quote: "I wanted to sound more natural while explaining how I handled difficult customers. Practicing with contextual prompts helped me turn my experience into a clearer story." },
+  { role: "Sales engineer", name: "Hassan N.", focus: "Session preparation", quote: "Preparing a session with the role and resume made it easier to focus on relevant examples. I could spend more of my practice interview explaining the value behind my work." }
 ]
 
 const storyTrack = document.querySelector("#story-track")
@@ -46,11 +46,17 @@ if (storyTrack && storyCarousel && storyPause) {
     const avatar = document.createElement("span")
     avatar.className = `story-avatar tone-${index % 3}`
     avatar.setAttribute("aria-hidden", "true")
-    avatar.textContent = story.initials
+    avatar.textContent = story.name.split(" ").map(part => part[0]).join("")
+    const identity = document.createElement("div")
+    identity.className = "story-identity"
+    const name = document.createElement("strong")
+    name.className = "story-name"
+    name.textContent = story.name
     const role = document.createElement("span")
     role.className = "story-role"
     role.textContent = story.role
-    author.append(avatar, role)
+    identity.append(name, role)
+    author.append(avatar, identity)
     article.append(header, quote, author)
     group.append(article)
   })
@@ -66,11 +72,12 @@ if (storyTrack && storyCarousel && storyPause) {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
   let playing = !reducedMotion.matches
-  let hovering = false
+  let interactingUntil = 0
   let focused = false
   let visible = true
   let loopWidth = 0
-  let position = 0
+  let translation = 0
+  let moving = false
   let previousTime = 0
 
   function updatePlayButton() {
@@ -86,29 +93,52 @@ if (storyTrack && storyCarousel && storyPause) {
     const width = group.getBoundingClientRect().width
     if (!width || width === loopWidth) return
     loopWidth = width
-    position = width
-    storyCarousel.scrollLeft = position
+    if (moving) {
+      translation = -2 * loopWidth
+      renderTranslation()
+    } else {
+      storyCarousel.scrollLeft = loopWidth
+    }
+  }
+
+  function renderTranslation() {
+    storyTrack.style.transform = `translate3d(${translation}px, 0, 0)`
+  }
+
+  function startMotion() {
+    if (moving || !loopWidth) return
+    translation = -middlePosition(storyCarousel.scrollLeft)
+    storyCarousel.scrollLeft = 0
+    storyCarousel.classList.add("is-moving")
+    moving = true
+    renderTranslation()
+  }
+
+  function stopMotion() {
+    if (!moving) return
+    storyTrack.style.transform = ""
+    storyCarousel.classList.remove("is-moving")
+    storyCarousel.scrollLeft = -translation
+    moving = false
   }
 
   function setPlaying(value) {
     playing = value
-    if (playing && loopWidth) {
-      position = middlePosition(storyCarousel.scrollLeft)
-      storyCarousel.scrollLeft = position
-    }
+    if (!playing) stopMotion()
     updatePlayButton()
   }
 
   function animate(time) {
     const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0
     previousTime = time
-    if (playing && visible && !hovering && !focused && !document.hidden && loopWidth) {
-      // Moving toward smaller scroll offsets makes the cards travel left to right.
-      position -= elapsed * 0.035
-      if (position < loopWidth) position += loopWidth
-      storyCarousel.scrollLeft = position
-    } else {
-      position = storyCarousel.scrollLeft
+    if (playing && visible && time >= interactingUntil && !focused && !document.hidden && loopWidth) {
+      startMotion()
+      // Increasing the horizontal translation moves each story physically to the right.
+      translation += elapsed * 0.045
+      if (translation >= -loopWidth) translation -= loopWidth
+      renderTranslation()
+    } else if (!playing || time < interactingUntil || focused) {
+      stopMotion()
     }
     requestAnimationFrame(animate)
   }
@@ -125,13 +155,17 @@ if (storyTrack && storyCarousel && storyPause) {
   document.querySelector("#story-previous")?.addEventListener("click", () => moveByCard(-1))
   document.querySelector("#story-next")?.addEventListener("click", () => moveByCard(1))
   storyPause.addEventListener("click", () => setPlaying(!playing))
-  storyCarousel.addEventListener("pointerenter", () => { hovering = true })
-  storyCarousel.addEventListener("pointerleave", () => { hovering = false })
-  storyCarousel.addEventListener("pointerdown", () => setPlaying(false))
-  storyCarousel.addEventListener("focusin", () => { focused = true })
+  // Let visitors swipe or scroll the carousel, then automatically resume the flow.
+  storyCarousel.addEventListener("pointerdown", () => { interactingUntil = Infinity; focused = false; stopMotion() })
+  const resumeAfterPointer = () => {
+    if (interactingUntil === Infinity) interactingUntil = performance.now() + 1200
+  }
+  window.addEventListener("pointerup", resumeAfterPointer)
+  window.addEventListener("pointercancel", resumeAfterPointer)
+  storyCarousel.addEventListener("focusin", () => { focused = storyCarousel.matches(":focus-visible"); if (focused) stopMotion() })
   storyCarousel.addEventListener("focusout", () => { focused = false })
   storyCarousel.addEventListener("wheel", event => {
-    if (event.deltaX !== 0 || event.shiftKey) setPlaying(false)
+    if (event.deltaX !== 0 || event.shiftKey) { interactingUntil = performance.now() + 1200; stopMotion() }
   }, { passive: true })
   reducedMotion.addEventListener("change", event => setPlaying(!event.matches))
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting }).observe(storyCarousel)

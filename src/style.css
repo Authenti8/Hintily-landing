@@ -29,6 +29,7 @@
 .stories-section .section-intro{max-width:760px}
 .story-carousel{width:min(1240px,calc(100% - 40px));margin:auto;overflow:auto hidden;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain;mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .story-carousel::-webkit-scrollbar{display:none}
+.story-carousel.is-moving{overflow-x:hidden}.story-carousel.is-moving .story-track{will-change:transform}
 .story-carousel:focus-visible{outline:3px solid #ad9fff;outline-offset:4px;border-radius:12px}
 .story-track{display:flex;width:max-content;padding-block:4px}
 .story-group{display:flex;flex-shrink:0;gap:16px;padding-right:16px;align-items:stretch}
@@ -40,7 +41,7 @@
 .story-author{display:flex;align-items:center;gap:11px;margin-top:auto;padding-top:17px;border-top:1px solid #eeedf4}
 .story-avatar{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;font-size:12px;font-weight:730;color:#5140dc;background:#ebe7ff}
 .story-avatar.tone-1{color:#16755d;background:#e2f3ec}.story-avatar.tone-2{color:#a26128;background:#fff0df}
-.story-role{font-size:13px;font-weight:650;color:var(--ink)}
+.story-identity{display:flex;flex-direction:column;gap:2px;min-width:0}.story-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}.story-role{font-size:12px;font-weight:500;color:var(--muted);line-height:1.4}
 .story-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin:25px auto 0}
 .story-controls button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px;height:42px;padding:0 13px;border:1px solid var(--line);border-radius:22px;background:white;color:var(--ink);font-size:15px;font-weight:650}
 .story-controls button:hover{border-color:#cfc7ff;background:#f5f3ff;color:var(--brand)}

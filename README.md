@@ -1,6 +1,6 @@
 # Hintily landing page
 
-Independent static marketing website for Hintily. The hero video illustrates a simulated question-to-answer workflow. The interview scenarios cover common questions across twelve roles.
+Independent static marketing website for Hintily. The hero video illustrates a simulated question-to-answer workflow. The candidate story carousel contains twelve clearly identified fictional examples of how candidates might use Hintily.
 
 ## Local development
 

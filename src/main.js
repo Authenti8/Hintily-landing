@@ -1,49 +1,144 @@
 const stories = [
-  { role: "Software engineering", category: "Technical", question: "How would you design a scalable REST API?", context: "Explain the API contract, resource design, caching and the trade-offs behind your architecture." },
-  { role: "Data analysis", category: "Technical", question: "How do you approach an unfamiliar dataset?", context: "Describe your validation steps, analysis methods and the insights you would communicate to stakeholders." },
-  { role: "Product management", category: "Behavioral", question: "How do you prioritize competing feature requests?", context: "Connect customer needs, business impact and engineering constraints to a clear decision." },
-  { role: "Backend development", category: "Technical", question: "How would you diagnose a slow database query?", context: "Walk through query plans, indexing, access patterns and how you would measure improvements." },
-  { role: "Quality assurance", category: "Scenario", question: "What would you test before a major release?", context: "Cover risk-based testing, edge cases, regression checks and how you would communicate readiness." },
-  { role: "UX design", category: "Portfolio", question: "Tell me about a challenging design decision.", context: "Describe your research, constraints, alternatives and the outcome of your actual design work." },
-  { role: "Cloud engineering", category: "Technical", question: "How would you design for high availability?", context: "Discuss redundancy, failover, monitoring, recovery and the relevant cost trade-offs." },
-  { role: "Business analysis", category: "Behavioral", question: "How do you handle conflicting stakeholder requirements?", context: "Show how you clarify needs, establish priorities and help stakeholders agree on success criteria." },
-  { role: "Frontend engineering", category: "Technical", question: "How do you improve web application performance?", context: "Explain measurement, rendering, network requests, asset optimization and accessibility." },
-  { role: "DevOps engineering", category: "Scenario", question: "How would you respond to a failed deployment?", context: "Describe triage, rollback, observability and the changes that could prevent recurrence." },
-  { role: "Customer success", category: "Behavioral", question: "How would you manage an unhappy customer?", context: "Describe listening, identifying the root cause, agreeing on next steps and follow-up." },
-  { role: "Sales engineering", category: "Scenario", question: "How would you explain a complex product to a customer?", context: "Connect the technical solution to the customer's needs, constraints and evaluation criteria." }
+  { role: "Software engineer", initials: "SE", focus: "Live transcription", quote: "I sometimes lose my train of thought when a technical question has multiple parts. Having the question and a suggested answer structure in front of me helped me explain the trade-offs more clearly." },
+  { role: "Data analyst", initials: "DA", focus: "Resume context", quote: "I uploaded my resume before the interview. When the conversation turned to reporting and SQL, Hintily helped me remember the relevant projects I could actually talk about." },
+  { role: "Product manager", initials: "PM", focus: "Behavioral questions", quote: "I used to ramble through behavioral questions. The prompts helped me organize my examples around the situation, my decisions and the impact of my work." },
+  { role: "Backend developer", initials: "BD", focus: "Technical discussions", quote: "When a database question got into performance and indexing, the suggestions gave me a starting point. I could focus on explaining my reasoning instead of rushing." },
+  { role: "QA engineer", initials: "QA", focus: "Session review", quote: "I liked being able to review the transcript afterwards. It helped me spot where my explanations needed more detail and what I should practice before the next round." },
+  { role: "UX designer", initials: "UX", focus: "Portfolio discussion", quote: "Talking through a portfolio can be stressful. Hintily helped me keep the context of my project in mind and explain why I made each design decision." },
+  { role: "Cloud engineer", initials: "CE", focus: "System design", quote: "When practicing a high-availability design question, I could break my response into availability, recovery and cost. That made the conversation feel much more manageable." },
+  { role: "Business analyst", initials: "BA", focus: "Role-specific guidance", quote: "The resume context was especially helpful when discussing stakeholder requirements. I found it easier to connect the question to the actual work I had done." },
+  { role: "Frontend engineer", initials: "FE", focus: "Screen questions", quote: "During a screen-based practice question, having the problem and key points visible gave me time to think through the approach and explain my next steps." },
+  { role: "DevOps engineer", initials: "DE", focus: "Follow-up questions", quote: "Follow-up questions about incidents used to throw me off. Keeping the conversation visible helped me build on what I had already said and stay consistent." },
+  { role: "Customer success candidate", initials: "CS", focus: "Interview practice", quote: "I wanted to sound more natural while explaining how I handled difficult customers. Practicing with contextual prompts helped me turn my experience into a clearer story." },
+  { role: "Sales engineer", initials: "SL", focus: "Session preparation", quote: "Preparing a session with the role and resume made it easier to focus on relevant examples. I could spend more of my practice interview explaining the value behind my work." }
 ]
 
-const storyGrid = document.querySelector("#story-grid")
-const moreButton = document.querySelector("#more-stories")
-if (storyGrid && moreButton) {
-  const fragment = document.createDocumentFragment()
+const storyTrack = document.querySelector("#story-track")
+const storyCarousel = document.querySelector("#story-carousel")
+const storyPause = document.querySelector("#story-pause")
+
+if (storyTrack && storyCarousel && storyPause) {
+  const group = document.createElement("div")
+  group.className = "story-group"
+  group.setAttribute("role", "list")
+
   stories.forEach((story, index) => {
     const article = document.createElement("article")
     article.className = "story"
-    article.hidden = index >= 6
+    article.setAttribute("role", "listitem")
+
     const header = document.createElement("div")
     header.className = "story-header"
+    const mark = document.createElement("span")
+    mark.className = "story-quote-mark"
+    mark.setAttribute("aria-hidden", "true")
+    mark.textContent = "“"
+    const focus = document.createElement("span")
+    focus.className = "story-category"
+    focus.textContent = story.focus
+    header.append(mark, focus)
+
+    const quote = document.createElement("blockquote")
+    quote.textContent = story.quote
+
+    const author = document.createElement("div")
+    author.className = "story-author"
+    const avatar = document.createElement("span")
+    avatar.className = `story-avatar tone-${index % 3}`
+    avatar.setAttribute("aria-hidden", "true")
+    avatar.textContent = story.initials
     const role = document.createElement("span")
     role.className = "story-role"
     role.textContent = story.role
-    const category = document.createElement("span")
-    category.className = "story-category"
-    category.textContent = story.category
-    header.append(role, category)
-    const question = document.createElement("h3")
-    question.textContent = story.question
-    const context = document.createElement("p")
-    context.textContent = story.context
-    article.append(header, question, context)
-    fragment.append(article)
+    author.append(avatar, role)
+    article.append(header, quote, author)
+    group.append(article)
   })
-  storyGrid.append(fragment)
-  moreButton.addEventListener("click", () => {
-    const expanded = moreButton.getAttribute("aria-expanded") === "true"
-    storyGrid.querySelectorAll(".story").forEach((story, index) => { story.hidden = expanded && index >= 6 })
-    moreButton.setAttribute("aria-expanded", String(!expanded))
-    moreButton.textContent = expanded ? "View all 12 interview scenarios ＋" : "Show fewer scenarios −"
-  })
+
+  function repeatGroup() {
+    const duplicate = group.cloneNode(true)
+    duplicate.setAttribute("aria-hidden", "true")
+    duplicate.inert = true
+    return duplicate
+  }
+
+  storyTrack.append(repeatGroup(), group, repeatGroup())
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+  let playing = !reducedMotion.matches
+  let hovering = false
+  let focused = false
+  let visible = true
+  let loopWidth = 0
+  let position = 0
+  let previousTime = 0
+
+  function updatePlayButton() {
+    storyPause.textContent = playing ? "Ⅱ  Pause" : "▷  Play"
+    storyPause.setAttribute("aria-label", playing ? "Pause candidate stories" : "Play candidate stories")
+  }
+
+  function middlePosition(value) {
+    return loopWidth + ((value % loopWidth) + loopWidth) % loopWidth
+  }
+
+  function measure() {
+    const width = group.getBoundingClientRect().width
+    if (!width || width === loopWidth) return
+    loopWidth = width
+    position = width
+    storyCarousel.scrollLeft = position
+  }
+
+  function setPlaying(value) {
+    playing = value
+    if (playing && loopWidth) {
+      position = middlePosition(storyCarousel.scrollLeft)
+      storyCarousel.scrollLeft = position
+    }
+    updatePlayButton()
+  }
+
+  function animate(time) {
+    const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0
+    previousTime = time
+    if (playing && visible && !hovering && !focused && !document.hidden && loopWidth) {
+      // Moving toward smaller scroll offsets makes the cards travel left to right.
+      position -= elapsed * 0.035
+      if (position < loopWidth) position += loopWidth
+      storyCarousel.scrollLeft = position
+    } else {
+      position = storyCarousel.scrollLeft
+    }
+    requestAnimationFrame(animate)
+  }
+
+  function moveByCard(direction) {
+    setPlaying(false)
+    if (!loopWidth) return
+    storyCarousel.scrollLeft = middlePosition(storyCarousel.scrollLeft)
+    const cards = group.children
+    const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+    storyCarousel.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? "instant" : "smooth" })
+  }
+
+  document.querySelector("#story-previous")?.addEventListener("click", () => moveByCard(-1))
+  document.querySelector("#story-next")?.addEventListener("click", () => moveByCard(1))
+  storyPause.addEventListener("click", () => setPlaying(!playing))
+  storyCarousel.addEventListener("pointerenter", () => { hovering = true })
+  storyCarousel.addEventListener("pointerleave", () => { hovering = false })
+  storyCarousel.addEventListener("pointerdown", () => setPlaying(false))
+  storyCarousel.addEventListener("focusin", () => { focused = true })
+  storyCarousel.addEventListener("focusout", () => { focused = false })
+  storyCarousel.addEventListener("wheel", event => {
+    if (event.deltaX !== 0 || event.shiftKey) setPlaying(false)
+  }, { passive: true })
+  reducedMotion.addEventListener("change", event => setPlaying(!event.matches))
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting }).observe(storyCarousel)
+  new ResizeObserver(measure).observe(group)
+  measure()
+  updatePlayButton()
+  requestAnimationFrame(animate)
 }
 
 const toggle = document.querySelector(".mobile-toggle")

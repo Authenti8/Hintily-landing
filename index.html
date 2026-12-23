@@ -17,7 +17,7 @@
       <a class="brand" href="#top" aria-label="Hintily home"><img src="/assets/logo.png" alt="Hintily"></a>
       <button class="mobile-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       <nav id="primary-nav" class="nav" aria-label="Main navigation">
-        <a href="#features">Features</a><a href="/privacy.html">Privacy</a><a href="#stories">Interview scenarios</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+        <a href="#features">Features</a><a href="/privacy.html">Privacy</a><a href="#stories">Candidate stories</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
       </nav>
       <a class="button button-small nav-cta" href="#downloads">Get Hintily <span aria-hidden="true">↗</span></a>
     </div>
@@ -71,9 +71,15 @@
     </section>
     <section class="section stories-section" id="stories">
       <div class="container">
-        <div class="section-intro"><h2>Prepare for the questions that matter.</h2><p>Explore common interview questions across technical, behavioral and role-specific conversations.</p></div>
-        <div class="story-grid" id="story-grid"></div>
-        <button class="button button-secondary more-stories" id="more-stories" aria-expanded="false" aria-controls="story-grid">View all 12 interview scenarios <span aria-hidden="true">＋</span></button>
+        <div class="section-intro"><p class="eyebrow">Illustrative candidate stories</p><h2>Imagine your interview with Hintily.</h2><p>Fictional candidate experiences showing how personalized guidance can help you feel more prepared.</p></div>
+      </div>
+      <div class="story-carousel" id="story-carousel" role="region" aria-label="Illustrative candidate stories" aria-roledescription="carousel" tabindex="0">
+        <div class="story-track" id="story-track"></div>
+      </div>
+      <div class="story-controls" role="group" aria-label="Candidate story controls">
+        <button id="story-previous" type="button" aria-label="Previous story" aria-controls="story-carousel">←</button>
+        <button id="story-pause" type="button" aria-label="Pause candidate stories" aria-controls="story-carousel"><span aria-hidden="true">Ⅱ</span> Pause</button>
+        <button id="story-next" type="button" aria-label="Next story" aria-controls="story-carousel">→</button>
       </div>
     </section>
     <section class="section pricing-section" id="pricing">
